@@ -1,0 +1,5 @@
+file,status,bytes,seconds
+sample-a.bin,uploaded,18000000,2.400
+sample-b.bin,uploaded,22000000,4.200
+sample-c.bin,uploaded,31000000,3.000
+sample-d.bin,skipped,34000000,0.100

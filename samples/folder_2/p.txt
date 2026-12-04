@@ -1,0 +1,1 @@
+Synthetic capture P: a record inside a different subdirectory.

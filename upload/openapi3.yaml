@@ -1,0 +1,77 @@
+openapi: 3.0.3
+info:
+  title: Sample tus upload interface
+  version: 1.0.0
+  description: |
+    The loopback demo accepts tus 1.0 creation, offset checks, and chunk uploads.
+    Production tus servers may choose a different creation path and Location.
+externalDocs:
+  url: https://tus.io/protocols/resumable-upload
+servers:
+  - url: http://127.0.0.1:1080
+paths:
+  /files:
+    post:
+      summary: Create an upload
+      parameters:
+        - $ref: '#/components/parameters/TusVersion'
+        - in: header
+          name: Upload-Length
+          required: true
+          schema: {type: integer, minimum: 0, format: int64}
+        - in: header
+          name: Upload-Metadata
+          schema: {type: string}
+          description: Base64-encoded filename and relative path metadata.
+      responses:
+        '201':
+          description: Created
+          headers:
+            Location:
+              schema: {type: string}
+  /files/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: {type: string}
+      - $ref: '#/components/parameters/TusVersion'
+    head:
+      summary: Read the current offset and total length
+      responses:
+        '200':
+          description: Current upload state
+          headers:
+            Upload-Offset:
+              schema: {type: integer, format: int64}
+            Upload-Length:
+              schema: {type: integer, format: int64}
+        '404':
+          description: Unknown upload
+    patch:
+      summary: Append a chunk at the given offset
+      parameters:
+        - in: header
+          name: Upload-Offset
+          required: true
+          schema: {type: integer, minimum: 0, format: int64}
+      requestBody:
+        required: true
+        content:
+          application/offset+octet-stream:
+            schema: {type: string, format: binary}
+      responses:
+        '204':
+          description: Chunk accepted
+          headers:
+            Upload-Offset:
+              schema: {type: integer, format: int64}
+        '409':
+          description: The offset disagrees with the server
+components:
+  parameters:
+    TusVersion:
+      in: header
+      name: Tus-Resumable
+      required: true
+      schema: {type: string, enum: ['1.0.0']}

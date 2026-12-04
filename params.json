@@ -1,0 +1,19 @@
+{
+  "ClientConfig": {
+    "root_folder_path": "samples",
+    "destination": "http://127.0.0.1:1080/files",
+    "state_dir": "state",
+    "local_db_path": "uploads.db",
+    "root_folder_scan_interval": 10000,
+    "watch": false,
+    "enable_file_status_dump": true,
+    "log_file_path": "upload.log",
+    "allow_http": true
+  },
+  "UploaderConfig": {
+    "chunk_size": 7
+  },
+  "ThreadPoolConfig": {
+    "worker_thread_num": 2
+  }
+}
